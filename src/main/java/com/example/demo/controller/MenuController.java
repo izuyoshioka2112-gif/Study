@@ -3,7 +3,6 @@ package com.example.demo.controller;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.springframework.context.MessageSource;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,7 +15,6 @@ import com.example.demo.entity.Study_recordEntity;
 import com.example.demo.entity.UserInfoEntity;
 import com.example.demo.repository.UserInfoRepository;
 import com.example.demo.service.MenuService;
-import com.example.demo.service.StudyLabelService;
 import com.example.demo.service.StudyRecordService;
 
 import lombok.RequiredArgsConstructor;
@@ -26,9 +24,7 @@ import lombok.RequiredArgsConstructor;
 public class MenuController {
 
 	private final UserInfoRepository userInfoRepository;
-	private final StudyLabelService labelService;
 	private final StudyRecordService recordService;
-	private final MessageSource messageSource;
 	private final MenuService menuService;
 
 	@GetMapping(UrlConst.MENU)
@@ -71,7 +67,7 @@ public class MenuController {
 		model.addAttribute("selectLabeList", selectLabeList);
 		model.addAttribute("reviewMode", false);
 		model.addAttribute("editMode", true);
-		return "menu";
+		return UrlConst.MENU;
 	}
 
 	@PostMapping("/record/update")
@@ -81,26 +77,6 @@ public class MenuController {
 		Integer loginId = menuService.getLoginId(authentication);
 		recordService.upgateRecord(recordId, loginId, studyDate, labelId, memo);
 		return "redirect:/menu";
-	}
-
-//	振り返り
-	@GetMapping("/record/get/review")
-	public String getReview(@RequestParam Integer recordId, Model model, Authentication authentication) {
-
-		Integer loginId = menuService.getLoginId(authentication);
-		// htmlに必要なデータ
-		menuService.setMenuData(model, loginId);
-		// 選択したデータの取得
-		Study_recordEntity study = recordService.getRecord(recordId);
-		model.addAttribute("study", study);
-		model.addAttribute("editMode", false);
-		model.addAttribute("reviewMode", true);
-		return "menu";
-	}
-
-	@PostMapping("/record/post/review")
-	public String addReview() {
-		return "";
 	}
 
 }

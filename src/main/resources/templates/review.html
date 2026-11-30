@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="review">
+    <form th:action="@{/record/post/review}">
+        <div th:if="${study != null}">
+            <!-- 振り返る対象のrecordIdを送る -->
+            <input type="hidden" name="recordId" th:value="${study.id}">
+
+            <h2>振り返り</h2>
+            <!-- 日付は変えない -->
+            <label>日付</label>
+            <p th:text="${study.date}"></p>
+            <label>勉強ラベル</label>
+            <!-- formで受け取るようにする -->
+            <div th:each="label : ${labelMap[study.id]}">
+
+                <input type="checkbox" name="labelId" th:value="${label.id}">
+                <span th:text="${label.labelName}"></span>
+            </div>
+
+            <div class="memoStudy">
+                <label>メモ</label>
+
+                <textarea id="story" name="reviewMemo" rows="5" cols="33" placeholder="今日どうだった？"></textarea>
+            </div>
+
+            <button type="submit">振り返り完了！</button>
+            <a th:href="@{/menu}">▶︎ 戻る</a>
+
+        </div>
+    </form>
+</div>
+
+</html>

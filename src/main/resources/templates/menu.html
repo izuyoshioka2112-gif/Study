@@ -15,7 +15,9 @@
     <div th:replace="common/header::header">
         <!-- 指定したdivも全てが入れ替わる（呼び出しdivもなくなる）-->
     </div>
-    <div th:class="${editMode} ? 'overlay' : 'overlay hidden'"></div>
+    <!-- 背景 -->
+    <div th:class="${editMode or reviewMode} ? 'overlay' : 'overlay hidden'"></div>
+
     <h1>勉強画面</h1>
     <div class="container-fluid">
         <h2>勉強予定登録ノート</h2>
@@ -26,7 +28,7 @@
 
         <div th:class="${editMode} ? 'study-detail' : 'study-detail hidden'">
             <!-- もしeditModeがTrueなら/edit -->
-            <form th:action="${editMode} ? @{/record/update} : @{/record/add}" method="post" th:object="${studyForm}">
+            <form th:action="${editMode} ? @{/record/update} : @{/record/add}" method="post">
                 <div class="form-group">
                     <input type="hidden" name="recordId" th:if="${editMode}" th:value="${study.id}">
                     <div th:text="${dateMessage}">
@@ -66,21 +68,9 @@
             </form>
         </div>
 
-        <!-- 振り返り欄 -->
-        <div th:class="${reviewMode} ? 'review' : 'review hidden'">
-            <form th:action="@{/record/post/review}" method="post">
-                <!-- ここから勉強カード（仮） -->
-                <div class="study-card" th:if="${study != null}">
-                    <h2>振り返り</h2>
-                    <p th:text="${study.date}"></p>
-                    <div th:each="label : ${labelMap[study.id]}">
-                        <span th:text="${label.labelName}"></span>
-                    </div>
-                    <p th:text="${study.memo}"></p>
-                    <a th:href="@{/menu}">▶︎ もどる</a>
-                </div>
-
-            </form>
+        <!-- 振り返り -->
+        <div th:class="${reviewMode} ? 'study-detail' : 'study-detail hidden'">
+            <div th:replace="~{review :: review}"></div>
         </div>
 
         <!-- フォームの下 -->
@@ -101,7 +91,7 @@
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit">削除</button>
         </form>
-        <form th:action="@{/record/get/review}">
+        <form th:action="@{/record/post/review}">
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit">振り返る</button>
         </form>
