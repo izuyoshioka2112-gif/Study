@@ -2,10 +2,15 @@ package com.example.demo.common;
 
 import java.time.LocalDate;
 
-public interface RecordSetDate {
-	void setLoginId(Integer loginId);
+//インターフェース
+public class RecordSetDate {
+	public interface RecordDate {
 
-	void setDate(LocalDate date);
+		void setLoginId(Integer loginId);
 
-	void setMemo(String memo);
+		void setDate(LocalDate date);
+
+		void setMemo(String memo);
+	}
+//　本当はラベル保存するのも共通にしたかった
 }

@@ -15,7 +15,7 @@ import lombok.Data;
 @Data // 便利データ編集パック
 @Entity
 @Table(name = "study_record")
-public class Study_recordEntity implements RecordSetDate {
+public class Study_recordEntity implements RecordSetDate.RecordDate {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // 主キーを勝手に作ってもらう

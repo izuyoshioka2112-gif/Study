@@ -15,7 +15,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "study_review")
-public class StudyReviewEntity implements RecordSetDate {
+public class StudyReviewEntity implements RecordSetDate.RecordDate {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
