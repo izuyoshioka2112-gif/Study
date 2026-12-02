@@ -2,6 +2,8 @@ package com.example.demo.entity;
 
 import java.time.LocalDate;
 
+import com.example.demo.common.RecordSetDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,7 +15,7 @@ import lombok.Data;
 @Data // 便利データ編集パック
 @Entity
 @Table(name = "study_record")
-public class Study_recordEntity {
+public class Study_recordEntity implements RecordSetDate.RecordDate {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // 主キーを勝手に作ってもらう

@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.constant.UrlConst;
 import com.example.demo.entity.Study_recordEntity;
-import com.example.demo.repository.UserInfoRepository;
 import com.example.demo.service.MenuService;
+import com.example.demo.service.ReviewService;
 import com.example.demo.service.StudyRecordService;
 
 import lombok.RequiredArgsConstructor;
@@ -21,9 +21,9 @@ import lombok.RequiredArgsConstructor;
 @Controller
 @RequiredArgsConstructor
 public class ReviewController {
-	private final UserInfoRepository userInfoRepository;
-	private final StudyRecordService recordService;
+	private final StudyRecordService recordService; // 以前選択したラベルを引っ張ってくるため
 	private final MenuService menuService;
+	private final ReviewService reviewService;
 
 //	振り返り
 	@GetMapping("/record/get/review")
@@ -42,7 +42,11 @@ public class ReviewController {
 
 	@PostMapping("/record/post/review")
 	public String addReview(@RequestParam LocalDate studyDate, @RequestParam List<Integer> labelId,
-			@RequestParam String memo, Authentication authentication) {
-		return UrlConst.MENU;
+			@RequestParam String reviewMemo, Model model, Authentication authentication) {
+		Integer loginId = menuService.getLoginId(authentication);
+		reviewService.addReview(loginId, studyDate, labelId, reviewMemo);
+		model.addAttribute("editMode", false);
+		model.addAttribute("reviewMode", false);
+		return "redirect:/menu";
 	}
 }

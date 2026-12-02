@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.constant.UrlConst;
 import com.example.demo.entity.Study_recordEntity;
-import com.example.demo.entity.UserInfoEntity;
 import com.example.demo.repository.UserInfoRepository;
 import com.example.demo.service.MenuService;
 import com.example.demo.service.StudyRecordService;
@@ -39,10 +38,7 @@ public class MenuController {
 	@PostMapping("/record/add")
 	public String addRecord(@RequestParam LocalDate studyDate, @RequestParam List<Integer> labelId,
 			@RequestParam String memo, Authentication authentication) {
-		String login = authentication.getName();
-		UserInfoEntity user = userInfoRepository.findByLoginId(login).orElseThrow();
-		Integer loginId = user.getId();
-
+		Integer loginId = menuService.getLoginId(authentication);
 		recordService.addRecord(loginId, studyDate, labelId, memo);
 
 		return "redirect:/menu";
