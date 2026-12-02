@@ -42,7 +42,8 @@ public class ReviewController {
 
 	@PostMapping("/record/post/review")
 	public String addReview(@RequestParam LocalDate studyDate, @RequestParam List<Integer> labelId,
-			@RequestParam String memo, Authentication authentication) {
+			@RequestParam String reviewMemo, Authentication authentication) {
+
 		return UrlConst.MENU;
 	}
 }

@@ -20,16 +20,14 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class StudyRecordService {
 
+	private final SaveDateService saveDateService;
 	private final StudyRecordRepository studyRecordRepository;
 	private final RecordLabelRepository recordLabelRepository;
 	private final StudyLabelRepository studyLabelRepository;
 
 //	保存用道具
 	private void setDate(Study_recordEntity recordEntity, Integer loginId, LocalDate studyDate, String memo) {
-		recordEntity.setLoginId(loginId);
-		recordEntity.setDate(studyDate);
-		recordEntity.setMemo(memo);
-		studyRecordRepository.save(recordEntity);
+		saveDateService.setDate(studyRecordRepository, recordEntity, loginId, studyDate, memo);
 	}
 
 	private void satLabels(Integer recordId, List<Integer> labelId) {

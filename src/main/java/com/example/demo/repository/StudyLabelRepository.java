@@ -14,5 +14,4 @@ public interface StudyLabelRepository extends JpaRepository<StudyLabelEntity, In
 
 //	受け取ったリスト内のIdを引っ張ってくる
 	List<StudyLabelEntity> findByIdIn(List<Integer> ids);
-
 }

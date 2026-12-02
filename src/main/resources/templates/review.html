@@ -10,6 +10,7 @@
             <h2>振り返り</h2>
             <!-- 日付は変えない -->
             <label>日付</label>
+            <input type="hidden" name="studyDate" th:value="${study.date}">
             <p th:text="${study.date}"></p>
             <label>勉強ラベル</label>
             <!-- formで受け取るようにする -->
