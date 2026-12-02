@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <div th:fragment="review">
-    <form th:action="@{/record/post/review}">
+    <form th:action="@{/record/post/review}" method="post">
         <div th:if="${study != null}">
             <!-- 振り返る対象のrecordIdを送る -->
             <input type="hidden" name="recordId" th:value="${study.id}">

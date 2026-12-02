@@ -35,4 +35,13 @@ public class ReviewService {
 		}
 	}
 
+//	振り返り追加
+	public void addReview(Integer loginId, LocalDate date, List<Integer> labelId, String memo) {
+		StudyReviewEntity entity = new StudyReviewEntity();
+		setDate(entity, loginId, date, memo);
+
+		Integer reviewId = entity.getId();
+		setLabels(reviewId, labelId);
+	}
+
 }

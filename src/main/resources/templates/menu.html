@@ -91,7 +91,7 @@
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit">削除</button>
         </form>
-        <form th:action="@{/record/post/review}">
+        <form th:action="@{/record/get/review}">
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit">振り返る</button>
         </form>
