@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.constant.UrlConst;
 import com.example.demo.entity.Study_recordEntity;
-import com.example.demo.repository.UserInfoRepository;
 import com.example.demo.service.MenuService;
 import com.example.demo.service.StudyRecordService;
 
@@ -22,7 +21,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class MenuController {
 
-	private final UserInfoRepository userInfoRepository;
 	private final StudyRecordService recordService;
 	private final MenuService menuService;
 
@@ -32,6 +30,10 @@ public class MenuController {
 		menuService.setMenuData(model, loginId);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
+
+		LocalDate tomorrow = LocalDate.now().plusDays(1);
+		model.addAttribute("tomorrow", tomorrow);
+
 		return UrlConst.MENU;
 	}
 
@@ -63,6 +65,10 @@ public class MenuController {
 		model.addAttribute("selectLabeList", selectLabeList);
 		model.addAttribute("reviewMode", false);
 		model.addAttribute("editMode", true);
+
+		LocalDate tomorrow = LocalDate.now().plusDays(1);
+		model.addAttribute("tomorrow", tomorrow);
+
 		return UrlConst.MENU;
 	}
 

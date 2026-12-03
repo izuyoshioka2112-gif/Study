@@ -37,7 +37,7 @@
                     <!-- 日付 -->
                     <div class="dateStudy">
                         <label for="dateStudy">いつの予定？</label>
-                        <input type="date" id="start" name="studyDate" th:value="${editMode ? study.date : null}" />
+                        <input type="date" id="start" name="studyDate" th:value="${editMode ? study.date : tomorrow}" />
                     </div>
 
                     <!-- 勉強ラベル -->
