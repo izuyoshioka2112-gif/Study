@@ -43,5 +43,4 @@ public class ReviewService {
 		Integer reviewId = entity.getId();
 		setLabels(reviewId, labelId);
 	}
-
 }
