@@ -41,12 +41,14 @@ public class ReviewController {
 	}
 
 	@PostMapping("/record/post/review")
-	public String addReview(@RequestParam LocalDate studyDate, @RequestParam List<Integer> labelId,
-			@RequestParam String reviewMemo, Model model, Authentication authentication) {
+	public String addReview(@RequestParam Integer recordId, @RequestParam LocalDate studyDate,
+			@RequestParam List<Integer> labelId, @RequestParam String reviewMemo, Model model,
+			Authentication authentication) {
 		Integer loginId = menuService.getLoginId(authentication);
 		reviewService.addReview(loginId, studyDate, labelId, reviewMemo);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
+		recordService.deleteRcord(recordId);
 		return "redirect:/menu";
 	}
 }
