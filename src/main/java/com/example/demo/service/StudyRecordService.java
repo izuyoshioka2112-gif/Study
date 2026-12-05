@@ -56,7 +56,7 @@ public class StudyRecordService {
 
 //	リポジトリでDBのデータを引っ張ってきて、コントローラーに返してる
 	public List<Study_recordEntity> getRecords(Integer loginId) {
-		return studyRecordRepository.findByLoginIdOrderByIdDesc(loginId);
+		return studyRecordRepository.findByLoginIdOrderByDateAsc(loginId);
 	}
 
 	@Transactional

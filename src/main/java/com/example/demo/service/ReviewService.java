@@ -7,8 +7,10 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.ReviewLabelId;
 import com.example.demo.entity.ReviewLavelEntity;
+import com.example.demo.entity.StudyLabelEntity;
 import com.example.demo.entity.StudyReviewEntity;
 import com.example.demo.repository.ReviewLabelRepository;
+import com.example.demo.repository.StudyLabelRepository;
 import com.example.demo.repository.StudyReviewRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -19,6 +21,7 @@ public class ReviewService {
 	private final SaveDateService saveDateService;
 	private final ReviewLabelRepository reviewLabelRepository;
 	private final StudyReviewRepository studyReviewRepository;
+	private final StudyLabelRepository studyLabelRepository;
 
 	private void setDate(StudyReviewEntity reviewEntity, Integer loginId, LocalDate studyDate, String memo) {
 		saveDateService.setDate(studyReviewRepository, reviewEntity, loginId, studyDate, memo);
@@ -42,5 +45,21 @@ public class ReviewService {
 
 		Integer reviewId = entity.getId();
 		setLabels(reviewId, labelId);
+	}
+
+	// 振り返り一覧を取得
+	public List<StudyReviewEntity> getReviews(Integer loginId) {
+		return studyReviewRepository.findByLoginIdOrderByDateDesc(loginId);
+	}
+
+	public List<StudyLabelEntity> getLabels(Integer reviewId) {
+//		中間テーブルからIdを２つ丸々持ってくる
+		List<ReviewLavelEntity> reviewLabels = reviewLabelRepository.findById_ReviewId(reviewId);
+
+//		ラベルIDだけ取り出す
+		List<Integer> labelIds = reviewLabels.stream().map(entity -> entity.getId().getStudyId()).toList();
+
+//		ラベル自体を返す
+		return studyLabelRepository.findByIdIn(labelIds);
 	}
 }
