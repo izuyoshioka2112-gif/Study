@@ -29,7 +29,7 @@ public class HistoryService {
 			labelMap.put(review.getId(), labels);
 		}
 
-		model.addAttribute("studyList", reviewList);
+		model.addAttribute("reviewList", reviewList);
 		model.addAttribute("labelMap", labelMap);
 
 	}

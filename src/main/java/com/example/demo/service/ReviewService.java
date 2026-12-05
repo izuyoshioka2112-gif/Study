@@ -49,7 +49,7 @@ public class ReviewService {
 
 	// 振り返り一覧を取得
 	public List<StudyReviewEntity> getReviews(Integer loginId) {
-		return studyReviewRepository.findByLoginIdOrderByIdDesc(loginId);
+		return studyReviewRepository.findByLoginIdOrderByDateDesc(loginId);
 	}
 
 	public List<StudyLabelEntity> getLabels(Integer reviewId) {

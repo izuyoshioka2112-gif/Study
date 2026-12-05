@@ -12,5 +12,5 @@ public interface StudyReviewRepository extends JpaRepository<StudyReviewEntity, 
 //	操作する主キーはIntegerだよ〜
 
 //	ラベル一覧の取得
-	List<StudyReviewEntity> findByLoginIdOrderByIdDesc(Integer loginId);
+	List<StudyReviewEntity> findByLoginIdOrderByDateDesc(Integer loginId);
 }
